@@ -1501,5 +1501,48 @@ let lastW=innerWidth;addEventListener('resize',()=>{if((lastW<=600)!==(innerWidt
  sb.addEventListener('click',()=>{nav.classList.remove('s-hide');setTimeout(()=>document.getElementById('q').focus(),60)});
 })();
 </script>
+<style id="mobile-fx">
+@media(hover:none) and (pointer:coarse){
+ .pill,.morebtn,.chips button,.slots button,.bnav a,.bnav button,.sbtn,.burger,.lang button,.fav,.cards article,.shop,.ev,.vc,.mrow>div,.spots a,.nc,.getting>h2,.ck{-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,background-color .2s,border-color .2s}
+ .pill:active,.morebtn:active,.chips button:active,.slots button:active,.sbtn:active,.burger:active,.lang button:active{transform:scale(.94);filter:brightness(1.18)}
+ .cards article:active,.shop:active,.ev:active,.vc:active,.nc:active{transform:scale(.975)}
+ .mrow>div:active,.spots a:active,.getting>h2:active{background:#ffffff0d}
+ .fx-rip{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#f3d08acc 0,#d4a65055 40%,transparent 70%);transform:translate(-50%,-50%) scale(0);animation:fxrip .55s cubic-bezier(.2,.8,.2,1) forwards;z-index:5;mix-blend-mode:screen}
+ @keyframes fxrip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+ .bnav a.tap img,.bnav button.tap img{animation:fxbounce .42s cubic-bezier(.3,1.6,.5,1)}
+ @keyframes fxbounce{0%{transform:scale(1)}35%{transform:scale(.78) translateY(2px)}70%{transform:scale(1.18) translateY(-3px)}100%{transform:none}}
+ .fav.pop{animation:fxpop .5s cubic-bezier(.3,1.7,.5,1)}
+ @keyframes fxpop{0%{transform:scale(1)}30%{transform:scale(.7)}65%{transform:scale(1.28)}100%{transform:scale(1)}}
+ .fx-spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:60;background:#f0c873;box-shadow:0 0 6px #f0c873;animation:fxspark .6s ease-out forwards}
+ .fx-spark.r{background:#ff5a4a;box-shadow:0 0 6px #ff5a4a}
+ @keyframes fxspark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+ .bnav .on::before{transition:left .3s,right .3s}
+ .msrch .srch:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #d4a65033}
+ .hero .pill.r{animation:fxglow 3.2s ease-in-out infinite}
+ @keyframes fxglow{0%,100%{box-shadow:0 0 0 0 #c8281e00}50%{box-shadow:0 0 0 7px #c8281e33}}
+}
+@media(prefers-reduced-motion:reduce){.fx-rip,.fx-spark{display:none}.hero .pill.r,.fav.pop,.bnav .tap img{animation:none!important}}
+</style>
+<script>
+(()=>{const touch=matchMedia('(hover:none) and (pointer:coarse)').matches;if(!touch)return;
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let sw=null;if(!navigator.vibrate&&iOS){const l=document.createElement('label');l.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';l.setAttribute('aria-hidden','true');const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);sw=l}
+ let lastH=0;function hap(p){const now=Date.now();if(now-lastH<40)return;lastH=now;try{if(navigator.vibrate){navigator.vibrate(p)}else if(sw){sw.click();if(Array.isArray(p)&&p.length>2)setTimeout(()=>sw.click(),110)}}catch(e){}}
+ window.kgzHap=hap;
+ const rules=[['.fav',[12,40,18]],['.bnav a,.bnav button',10],['.chips button,.slots button,.lang button',8],['.ck,.ck input',8],['.morebtn',12],['.pill,.sbtn,.burger',10],['.cards article,.shop,.ev .ph,.vc,.mrow>div,.spots a,.nc,.getting>h2,[data-type],.types button',9],['dialog .x,dialog button',8]];
+ function ripple(el,x,y){if(reduce)return;const r=el.getBoundingClientRect();if(getComputedStyle(el).position==='static')el.style.position='relative';if(getComputedStyle(el).overflow!=='hidden'&&!el.matches('.pill,.morebtn,.chips button,.slots button'))return;const d=Math.max(r.width,r.height)*2.2;const s=document.createElement('span');s.className='fx-rip';s.style.cssText=`width:${d}px;height:${d}px;left:${x-r.left}px;top:${y-r.top}px`;el.appendChild(s);setTimeout(()=>s.remove(),600)}
+ function sparks(x,y,red){if(reduce)return;for(let i=0;i<10;i++){const a=i/10*Math.PI*2,R=26+Math.random()*16;const s=document.createElement('i');s.className='fx-spark'+(red&&i%2?' r':'');s.style.left=x-3+'px';s.style.top=y-3+'px';s.style.setProperty('--dx',Math.cos(a)*R+'px');s.style.setProperty('--dy',Math.sin(a)*R+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),650)}}
+ document.addEventListener('pointerdown',e=>{const el=e.target.closest('.pill,.morebtn,.chips button,.slots button');if(el)ripple(el,e.clientX,e.clientY)},{passive:true});
+ document.addEventListener('click',e=>{for(const [sel,p] of rules){const el=e.target.closest(sel);if(!el)continue;hap(p);
+   if(el.matches('.fav')){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');const r=el.getBoundingClientRect();setTimeout(()=>{if(el.getAttribute('aria-pressed')==='true')sparks(r.left+r.width/2,r.top+r.height/2,true)},10)}
+   if(el.matches('.bnav a,.bnav button')){el.classList.remove('tap');void el.offsetWidth;el.classList.add('tap')}
+   break}},true);
+ // light tick when a swipe carousel snaps to a new card
+ document.querySelectorAll('.track,.vgrid,.chips').forEach(t=>{let li=-1,tm;t.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{const c=t.firstElementChild;if(!c)return;const w=c.getBoundingClientRect().width||1;const i=Math.round(t.scrollLeft/w);if(li!==-1&&i!==li)hap(6);li=i},90)},{passive:true})});
+ // double pulse when the route builder changes, success buzz on contact copy/send
+ document.addEventListener('change',e=>{if(e.target.closest('#spots'))hap(8)});
+})();
+</script>
 </body>
 </html>
