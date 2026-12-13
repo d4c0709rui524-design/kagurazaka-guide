@@ -418,6 +418,7 @@ button.mmb::after{content:"";width:6px;height:6px;border-right:1.5px solid curre
       <a href="#lab-page" class="mmb"><span lang="en">Student Lab</span><span lang="ja">神楽広研</span></a>
     </div>
     <button class="savedb" id="savedB" aria-label="Saved places"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span id="savedN">0</span></button>
+    <button class="sbtn" id="sbtn" aria-label="Search" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
     <button class="burger" id="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="lang" role="group" aria-label="Language">
       <button id="l-en" data-set="en" aria-pressed="true">EN</button>
@@ -1342,6 +1343,7 @@ if(saved==='en'||saved==='ja')setL(saved);setQph();
   <button type="button" data-k="saved"><img src="ui-nav-saved.png" alt=""><span lang="en">Saved</span><span lang="ja">保存</span><b id="bnavN" hidden>0</b></button>
 </nav>
 <style id="mobile-css">
+.sbtn{display:none;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--gold2);background:none;color:var(--gold);flex:none;margin-left:auto}.sbtn svg{width:18px;height:18px}.sbtn[hidden]{display:none!important}
 .bnav{display:none}
 @media(max-width:600px){
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -1356,9 +1358,9 @@ if(saved==='en'||saved==='ja')setL(saved);setQph();
  .band{padding-block:44px!important;padding-inline:16px!important}
  .news .in{padding-inline:16px!important}
  .hd{gap:0}.hd::after{display:none}
- .hd h2{white-space:normal!important;font-size:30px!important;line-height:1.1}
- html[data-l=ja] .hd h2{font-size:26px!important}
- .lead{font-size:15px!important;margin-top:10px!important}
+ .hd h2{white-space:normal!important;font-size:26px!important;line-height:1.12}
+ html[data-l=ja] .hd h2{font-size:22px!important}
+ .lead{font-size:14px!important;margin-top:8px!important;line-height:1.6}
  .cards,.egrid,.mrow,.vgrid{margin-top:24px!important}
  /* hero */
  .hero{height:auto!important;min-height:0!important;max-height:none}
@@ -1368,10 +1370,10 @@ if(saved==='en'||saved==='ja')setL(saved);setQph();
  .hbg i:nth-child(3){background-image:url(hero-m3.jpg)!important}
  .hbg i{background-position:center top!important}
  .hero h1 img{width:100%!important}
- .hero p.cap{font-size:22px!important;margin-top:12px!important}
- html[data-l=ja] .hero p.cap{font-size:18px!important}
+ .hero p.cap{font-size:19px!important;margin-top:10px!important}
+ html[data-l=ja] .hero p.cap{font-size:15.5px!important}
  .hero .cta{flex-wrap:nowrap;align-items:center;gap:16px;margin-top:20px!important}
- .hero .pill{min-height:48px;padding:0 18px;font-size:14.5px;white-space:nowrap;flex:none}
+ .hero .pill{min-height:46px;padding:0 18px;font-size:14px;white-space:nowrap;flex:none}
  .hero .pill.r::after{margin-left:2px}
  .hero .pill.g{background:none!important;border:0;padding:0 4px;min-height:44px;color:var(--gold)!important;text-decoration:underline;text-underline-offset:5px;font-size:14px;white-space:normal;flex:1 1 auto;line-height:1.35}
  .hero .pill.g::after{content:none}
@@ -1381,9 +1383,9 @@ if(saved==='en'||saved==='ja')setL(saved);setQph();
  /* right now */
  .slots{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;margin-top:12px!important}
  .slots button{min-height:44px!important;padding:6px 2px!important;font-size:12px!important}
- .now h2{font-size:24px!important}
- .tips{gap:6px!important;font-size:14px}
- .getting>h2{display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:44px;font-size:20px!important}
+ .now h2{font-size:21px!important}
+ .tips{gap:4px!important;font-size:13px}
+ .getting>h2{display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:44px;font-size:18px!important}
  .getting>h2::after{content:"+";font-family:var(--f-txt);color:var(--gold);font-size:24px;font-weight:300}
  .getting.open>h2::after{content:"−"}
  .getting:not(.open) dl{display:none}
@@ -1393,8 +1395,8 @@ if(saved==='en'||saved==='ja')setL(saved);setQph();
  .cards article{grid-column:auto!important;grid-row:auto!important}
  .cards article .ph{aspect-ratio:4/3!important}
  .cards p,.cards .open{display:none!important}
- .cards h3{font-size:16px!important;margin-top:10px!important;line-height:1.3;padding-left:8px;border-left-width:2px}
- html[data-l=ja] .cards h3{font-size:14px!important}
+ .cards h3{font-size:15px!important;margin-top:10px!important;line-height:1.3;padding-left:8px;border-left-width:2px}
+ html[data-l=ja] .cards h3{font-size:13px!important}
  .cards .fav{width:36px;height:36px;top:6px;right:6px}
  .cards .ph .soon{font-size:11px}.cards .ph svg{width:22px;height:22px}
  .cards .ph::before,.cards .ph::after{width:24px;height:24px}
@@ -1403,8 +1405,8 @@ if(saved==='en'||saved==='ja')setL(saved);setQph();
  /* map */
  .mapbox{min-height:240px!important}
  .spots a{grid-template-columns:26px minmax(0,1fr) 28px!important;gap:10px!important;padding:12px 2px!important;min-height:52px}
- .spots b{font-size:17px!important;line-height:1.25}
- html[data-l=ja] .spots b{font-size:15px!important}
+ .spots b{font-size:15px!important;line-height:1.25}
+ html[data-l=ja] .spots b{font-size:13.5px!important}
  .spots small{font-size:0!important;text-align:right}
  .spots small::after{content:"↗";font-size:18px;letter-spacing:0}
  .spots label,.spots input{flex:none}
@@ -1412,35 +1414,72 @@ if(saved==='en'||saved==='ja')setL(saved);setQph();
  /* voices */
  .vgrid{grid-auto-columns:58%!important;gap:12px!important}
  .vc .ph{max-height:300px!important}
- .vc h3{font-size:18px!important}.vc p{font-size:14px!important}
+ .vc h3{font-size:16px!important}.vc p{font-size:13px!important}
  .vintro{min-height:150px!important}
  /* shops */
  .chips{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:2px 16px;scroll-padding-inline:16px}
  .chips::-webkit-scrollbar{display:none}
  .chips button{flex:none;min-height:40px!important;padding:0 16px!important}
  .shop{grid-template-columns:88px minmax(0,1fr)!important;gap:12px!important;padding:12px!important}
- .shop h3{font-size:17px!important}
+ .shop h3{font-size:15px!important}
  /* events: horizontal compact cards */
  .egrid{gap:12px!important}
  .ev{flex-direction:row!important}
  .ev .ph{flex:none;width:96px;aspect-ratio:auto!important;min-height:112px;border-bottom:0!important;border-right:1px solid var(--gold2)!important}
  .ev .ph .soon span,.ev .ph .soon{font-size:0}.ev .ph svg{width:22px;height:22px}
  .ev .tx{padding:12px 14px!important;gap:5px!important}
- .ev h3{font-size:18px!important}
- .ev p{font-size:14px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .ev h3{font-size:16px!important}
+ .ev p{font-size:13px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .ev .tag{font-size:10.5px!important;padding:2px 8px!important}
  /* etiquette: compact rows */
  .mrow{grid-template-columns:1fr!important;gap:0!important}
  .mrow>div{display:grid!important;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-items:center;padding:12px 0!important;border-bottom:1px solid var(--line)}
  .mrow .mic{width:48px!important;height:48px!important;grid-row:span 2;align-self:center}
- .mrow h3{font-size:17px!important;margin:0!important}
- .mrow p{font-size:14px!important;grid-column:2}
+ .mrow h3{font-size:15px!important;margin:0!important}
+ .mrow p{font-size:13px!important;grid-column:2;line-height:1.5}
  /* lab */
  .lab .so{max-width:96px!important;margin:0 0 8px!important}
  .lab .top{gap:12px!important}
  .do div{padding:10px 0!important}
  .orn{max-width:220px!important;margin-bottom:18px!important}
  .morebtn{margin-top:22px!important;min-height:44px!important}
+
+ /* smaller type scale on phones */
+ :root{--s-1:11.5px;--s0:14.5px;--s1:17px;--s2:20px;--s3:24px;--s4:28px}
+ body{line-height:1.6}
+ html[data-l=ja] body{line-height:1.75}
+ .kick{font-size:11px!important}
+ .kick b{transform:scale(.85)}
+ .cards .open,.vc .who,.shop .k,.route .t,.ev .tag,.clock,.nc .top{font-size:11px!important}
+ .route h3,.route b{font-size:17px!important}
+ .route p{font-size:13px!important}
+ .nc h3,.nc p,.nc .tx{font-size:14px!important}
+ .lab p,.do span,.do b{font-size:14px!important}
+ .badge{font-size:11.5px!important}
+ .contact p,.who p,.cform label,.cform input,.cform textarea,.cform select{font-size:14px}
+ .cform input,.cform textarea,.cform select{font-size:16px!important}
+ .morebtn,.pill{font-size:14px!important}
+ .chips button{font-size:13px!important}
+ .getting dt{font-size:14px}.getting dd{font-size:12.5px!important}
+ .slots button{font-size:11.5px!important}
+ footer{font-size:13px}
+ dialog h3{font-size:23px!important}
+ dialog .db{font-size:14.5px}
+ /* search moved into the sticky header */
+ html{scroll-padding-top:116px}
+ nav .row{min-height:56px!important}
+ .msrch{padding:0 16px 10px;overflow:hidden;max-height:70px;transition:max-height .25s var(--ez),padding .25s var(--ez),opacity .2s}
+ nav.s-hide .msrch{max-height:0;padding-bottom:0;opacity:0}
+ nav.s-hide .msrch:focus-within{max-height:70px;padding-bottom:10px;opacity:1}
+ .msrch .srch{margin:0!important;max-width:none!important;min-height:42px!important;padding:0 14px;background:#14110ee6}
+ .msrch .srch input{font-size:16px;height:40px}
+ .msrch .srch svg{width:18px;height:18px}
+ .msrch .sres{max-height:60vh;overflow:auto}
+ .sbtn{display:grid!important}
+ nav .savedb{display:none!important}
+ .burger{margin-left:0!important;width:40px!important;height:40px!important}
+ nav .row{gap:8px!important}
+ .hero .in{padding-top:40px!important}
 }
 </style>
 <script>
@@ -1452,6 +1491,14 @@ const map={hl:['highlights','walk'],map:['map'],shops:['shops']};const links=[..
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;links.forEach(a=>a.classList.toggle('on',map[a.dataset.k].includes(id)))})},{rootMargin:'-45% 0px -50% 0px'});
 ['top','now','news','highlights','walk','map','voices','shops','events','manners','lab','contact','fin'].forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
 let lastW=innerWidth;addEventListener('resize',()=>{if((lastW<=600)!==(innerWidth<=600)){lastW=innerWidth;typeof drawHl==='function'&&drawHl()}});
+})();
+</script>
+<script>
+(()=>{const mq=matchMedia('(max-width:600px)');const nav=document.querySelector('nav');const sr=document.querySelector('.hero .srch');if(!nav||!sr)return;const home=sr.parentNode,next=sr.nextSibling;const box=document.createElement('div');box.className='msrch';const sb=document.getElementById('sbtn');
+ function place(){if(mq.matches){if(sr.parentNode!==box){box.appendChild(sr);nav.appendChild(box)}sb.hidden=false}else{if(sr.parentNode!==home)home.insertBefore(sr,next);box.remove();sb.hidden=true;nav.classList.remove('s-hide')}}
+ place();mq.addEventListener('change',place);
+ let last=scrollY;addEventListener('scroll',()=>{if(!mq.matches)return;const y=scrollY;if(y<80)nav.classList.remove('s-hide');else if(y>last+6&&!box.contains(document.activeElement))nav.classList.add('s-hide');else if(y<last-6)nav.classList.remove('s-hide');last=y},{passive:true});
+ sb.addEventListener('click',()=>{nav.classList.remove('s-hide');setTimeout(()=>document.getElementById('q').focus(),60)});
 })();
 </script>
 </body>
