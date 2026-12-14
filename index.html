@@ -1536,9 +1536,9 @@ if(['en','ja','ko','zh','zht','fr','es'].includes(saved))setL(saved);setQph();
  /* search moved into the sticky header */
  html{scroll-padding-top:116px}
  nav .row{min-height:56px!important}
- .msrch{padding:0 16px 10px;overflow:hidden;max-height:70px;transition:max-height .25s var(--ez),padding .25s var(--ez),opacity .2s}
- nav.s-hide .msrch{max-height:0;padding-bottom:0;opacity:0}
- nav.s-hide .msrch:focus-within{max-height:70px;padding-bottom:10px;opacity:1}
+ .msrch{position:absolute;left:0;right:0;top:100%;padding:2px 16px 10px;background:linear-gradient(180deg,#0a0807f5,#0a0807ea);border-bottom:1px solid #d9b26a26;transition:transform .22s var(--ez),opacity .18s,visibility 0s}
+ nav.s-hide .msrch{transform:translateY(-10px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .22s var(--ez),opacity .18s,visibility 0s .22s}
+ nav.s-hide .msrch:focus-within{transform:none;opacity:1;visibility:visible;pointer-events:auto}
  .msrch .srch{margin:0!important;max-width:none!important;min-height:42px!important;padding:0 14px;background:#14110ee6}
  .msrch .srch input{font-size:16px;height:40px}
  .msrch .srch svg{width:18px;height:18px}
@@ -1565,7 +1565,7 @@ let lastW=innerWidth;addEventListener('resize',()=>{if((lastW<=600)!==(innerWidt
 (()=>{const mq=matchMedia('(max-width:600px)');const nav=document.querySelector('nav');const sr=document.querySelector('.hero .srch');if(!nav||!sr)return;const home=sr.parentNode,next=sr.nextSibling;const box=document.createElement('div');box.className='msrch';const sb=document.getElementById('sbtn');
  function place(){if(mq.matches){if(sr.parentNode!==box){box.appendChild(sr);nav.appendChild(box)}sb.hidden=false}else{if(sr.parentNode!==home)home.insertBefore(sr,next);box.remove();sb.hidden=true;nav.classList.remove('s-hide')}}
  place();mq.addEventListener('change',place);
- let last=scrollY;addEventListener('scroll',()=>{if(!mq.matches)return;const y=scrollY;if(y<80)nav.classList.remove('s-hide');else if(y>last+6&&!box.contains(document.activeElement))nav.classList.add('s-hide');else if(y<last-6)nav.classList.remove('s-hide');last=y},{passive:true});
+ let last=scrollY,acc=0,tk=false;const onS=()=>{tk=false;if(!mq.matches)return;const max=document.documentElement.scrollHeight-innerHeight;const y=Math.min(Math.max(scrollY,0),max);const d=y-last;last=y;if(y<90){acc=0;nav.classList.remove('s-hide');return}if(scrollY<0||scrollY>max)return;if((d>0)!==(acc>0))acc=0;acc+=d;if(acc>36&&!box.contains(document.activeElement)){nav.classList.add('s-hide');acc=0}else if(acc<-48){nav.classList.remove('s-hide');acc=0}};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});
  sb.addEventListener('click',()=>{nav.classList.remove('s-hide');setTimeout(()=>document.getElementById('q').focus(),60)});
 })();
 </script>
