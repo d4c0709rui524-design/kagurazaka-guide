@@ -6,3 +6,5 @@ English-first guide to Kagurazaka, Tokyo.
 - 制作：ACTION U＝学生主体の会社
 
 Images marked as illustrative were generated with AI.
+
+Languages: English, 日本語, 한국어, 简体中文, 繁體中文, Français, Español
