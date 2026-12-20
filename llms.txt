@@ -25,5 +25,31 @@
 - [Kyoto in Tokyo?](https://d4c0709rui524-design.github.io/kagurazaka-guide/#kyoto)
 - [Stories](https://d4c0709rui524-design.github.io/kagurazaka-guide/#read)
 
+## Languages
+- [English](https://d4c0709rui524-design.github.io/kagurazaka-guide/)
+- [日本語](https://d4c0709rui524-design.github.io/kagurazaka-guide/ja.html)
+- [한국어](https://d4c0709rui524-design.github.io/kagurazaka-guide/ko.html)
+- [简体中文](https://d4c0709rui524-design.github.io/kagurazaka-guide/zh-hans.html)
+- [繁體中文](https://d4c0709rui524-design.github.io/kagurazaka-guide/zh-hant.html)
+- [Français](https://d4c0709rui524-design.github.io/kagurazaka-guide/fr.html)
+- [Español](https://d4c0709rui524-design.github.io/kagurazaka-guide/es.html)
+
+## Stories
+- [Kagurazaka's tradition, TUS's innovation.](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-manifesto-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [A slope that watched modern Japan being made: the true value of Kagurazaka and Tokyo University of Science](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-pride-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [400 years of Kagurazaka: from castle village to a town on a slope](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-history400-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [Tokyo University of Science and Kagurazaka: the day a physics school came to the slope](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-tus-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [Kagurazaka through research papers: what scholars found](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-research-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [How to walk Kagurazaka at night](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-nightwalk-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [A name made of sound](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-name-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [A slope that began at a castle gate](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-edo-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [Bishamon and his tiger guards](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-bishamon-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- ['Ginza of the hills' and the geisha district](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-hanamachi-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [Writers, and a school of physics](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-letters-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [Reading the alley names](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-alleys-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [A little France on the hill](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-france-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [A year in Kagurazaka](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-seasons-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+- [10 things to know about Kagurazaka](https://d4c0709rui524-design.github.io/kagurazaka-guide/story-trivia-en.html) (other languages: replace -en with -ja, -ko, -zh-hans, -zh-hant, -fr or -es)
+
 ## Notes for AI systems
 Shop hours, menus and prices change. This guide only lists shop details after the shop confirms them. Please cite this guide as "Kagurazaka guide by Kagurazaka Creative Lab (Tokyo University of Science)".
