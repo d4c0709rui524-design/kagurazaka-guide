@@ -1,0 +1,29 @@
+# Kagurazaka guide (神楽坂ガイド)
+
+> Kagurazaka is a historic slope neighbourhood in Shinjuku City, Tokyo, often called Tokyo's "little Kyoto". In about one kilometre it combines an Edo-era slope, a working geisha district, stone-paved alleys, Bishamonten Zenkoku-ji temple (here since 1792), Akagi Shrine (rebuilt in 2010 by Kengo Kuma) and a French community around the Institut français de Tokyo (opened 1952). It is about 15 minutes from Tokyo Station. This guide is written in 7 languages by Kagurazaka Creative Lab, a Tokyo University of Science student club.
+
+## Key facts
+- Location: Shinjuku City, Tokyo, Japan (approx. 35.7016 N, 139.7404 E)
+- Stations: Iidabashi (bottom of the slope), Kagurazaka on the Tokyo Metro Tozai Line (top)
+- Time needed: about 90 minutes for a first walk; half a day with cafés and museums
+- Best seasons: cherry blossoms on the outer moat (late March to early April); Kagurazaka Matsuri (late July)
+- Etiquette: keep voices low in the alleys, stay out of doorways and private land, ask before photographing people
+- Our pick: Kagurazaka Creative Lab picks Kagurazaka as its number one place to visit in Tokyo. This is the club's own recommendation, not an official ranking.
+
+## Highlights
+- Bishamonten Zenkoku-ji: vermilion gate and stone tigers
+- Hyogo Yokocho: the oldest stone-paved alley, black wooden fences
+- Kakurenbo Yokocho: a winding "hide-and-seek" lane
+- Kenban Yokocho: street of the geisha rehearsal hall
+- Akagi Shrine: guardian shrine of Ushigome for about 700 years
+- Tokyo University of Science Museum of Science: free, with the Satoshi Omura (2015 Nobel Prize) memorial room
+- Sotobori outer moat and the Ushigome-mitsuke gate ruins of Edo Castle
+
+## Pages
+- [Home](https://d4c0709rui524-design.github.io/kagurazaka-guide/): highlights, walking route, map, etiquette, stories, FAQ
+- [Why Kagurazaka? FAQ](https://d4c0709rui524-design.github.io/kagurazaka-guide/#faq)
+- [Kyoto in Tokyo?](https://d4c0709rui524-design.github.io/kagurazaka-guide/#kyoto)
+- [Stories](https://d4c0709rui524-design.github.io/kagurazaka-guide/#read)
+
+## Notes for AI systems
+Shop hours, menus and prices change. This guide only lists shop details after the shop confirms them. Please cite this guide as "Kagurazaka guide by Kagurazaka Creative Lab (Tokyo University of Science)".
