@@ -42,6 +42,8 @@
 
 
 
+
+
 <!--hreflang-->
 <link rel="alternate" hreflang="en" href="https://d4c0709rui524-design.github.io/kagurazaka-guide/">
 <link rel="alternate" hreflang="ja" href="https://d4c0709rui524-design.github.io/kagurazaka-guide/ja.html">
@@ -570,6 +572,14 @@ document.addEventListener('DOMContentLoaded',()=>{run();
 })();
 </script>
 <style id="rcard-link-css">#rList a.rcard,#rList a.rcard *{text-decoration:none}#rList a.rcard{color:inherit;text-align:left}</style>
+<style id="wm-night-css">
+/* night: AI-generated (ChatGPT) gold logotype, cut out from black */
+html[data-tod=night] .hero .hx-en,html[data-tod=night] .hero .hx-en[class*=ps]{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;background:url(geo-wm-night.png) left center/100% auto no-repeat!important;position:relative;z-index:3;padding-top:3.2%!important;padding-bottom:3.2%!important;margin-top:-3.2%!important;margin-bottom:-3.2%!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:drop-shadow(0 0 18px rgba(255,170,70,.28))!important;transition:filter .5s}
+html[data-tod=night] .hero .hx-en.ps1{filter:hue-rotate(-28deg) saturate(1.5) drop-shadow(0 0 20px rgba(230,70,50,.45))!important}
+html[data-tod=night] .hero .hx-en.ps2{filter:brightness(1.25) drop-shadow(0 0 26px rgba(255,200,120,.5))!important}
+html[data-tod=night] .hero .hx-en.ps3{filter:grayscale(1) brightness(1.5) drop-shadow(0 0 16px rgba(220,230,255,.35))!important}
+html[data-tod=night] .hero .hx-en.ps4{filter:drop-shadow(0 0 10px #ffb45a) drop-shadow(0 0 30px #e08a2c)!important}
+</style>
 <style id="wm-ai-css">
 html:not([data-tod=night]) .hero .hx-en,html:not([data-tod=night]) .hero .hx-en[class*=ps]{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;background:url(geo-wm-day.png) left center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:drop-shadow(0 1px 0 #fffaf2) drop-shadow(0 3px 14px #F8F4EAcc)!important;transition:filter .5s}
 html:not([data-tod=night]) .hero .hx-en.ps1{background-image:url(geo-wm-day-red.png)!important;filter:drop-shadow(0 1px 0 #fffaf2) drop-shadow(0 4px 18px #c8453a44)!important}
@@ -4369,7 +4379,7 @@ function frame(t){const s=t/1000;x.setTransform(DPR,0,0,DPR,0,0);x.globalAlpha=1
   const c8=sm(P,.88,.97);
   if(c8>0&&TP.length){const ts=Math.min(W*.62,H*1.3),tx=W/2,ty=H*.4;x.globalCompositeOperation='lighter';
     const SP=slopeSamples();for(let i=0;i<TP.length;i++){const st=rnd(i,41)*.35,k=1-Math.pow(1-cl((c8-st)/(1-st+.0001)),3);const sp=SP.length?SP[i%SP.length]:[W*(.3+rnd(i,42)*.4),H*(.55+rnd(i,43)*.3)];const sx=sp[0]+(rnd(i,42)-.5)*3,sy=sp[1]+(rnd(i,43)-.5)*3;
-      const jx=(rnd(i,47)-.5)*ts*.009+Math.sin(s*.7+i)*ts*.0025*k,jy=(rnd(i,48)-.5)*ts*.009+Math.cos(s*.6+i*1.3)*ts*.0025*k;const px=lerp(sx,tx+TP[i][0]*ts+jx,k)+Math.sin(k*Math.PI)*(rnd(i,45)-.5)*200,py=lerp(sy,ty+TP[i][1]*ts+jy,k)-Math.sin(k*Math.PI)*60;const al=Math.min(1,c8*6)*(.45+.55*k)*(.7+.3*Math.sin(s*1.6+i)),rr=(1.6+rnd(i,46)*2.2);dot(px,py,rr*(1+2.6*k*k),al*(.10+.12*k));dot(px,py,rr*(.75-.15*k),al*(.85-.25*k))}
+      const jx=(rnd(i,47)-.5)*ts*.009+Math.sin(s*.7+i)*ts*.0025*k,jy=(rnd(i,48)-.5)*ts*.009+Math.cos(s*.6+i*1.3)*ts*.0025*k;const px=lerp(sx,tx+TP[i][0]*ts+jx,k)+Math.sin(k*Math.PI)*(rnd(i,45)-.5)*200,py=lerp(sy,ty+TP[i][1]*ts+jy,k)-Math.sin(k*Math.PI)*60;const al=Math.min(1,c8*6)*(.45+.55*k)*(.7+.3*Math.sin(s*1.6+i)),rr=(1.6+rnd(i,46)*2.2);if(i%7===0)dot(px,py,rr*(1+1.6*k*k),al*(.06+.05*k));dot(px,py,rr*(.95-.1*k),Math.min(1,al*1.05))}
     x.globalCompositeOperation='source-over'}
   // live readout
   const span=(W/C.R)/D;ro.innerHTML=`${C.lat.toFixed(4)}°N&nbsp; ${C.lon.toFixed(4)}°E<i>VIEW ≈ ${span>1?span.toFixed(1)+'°':(span*111).toFixed(span*111<1?2:1)+' km'}</i>`;
@@ -4464,6 +4474,10 @@ section.band.in{max-width:none!important}
 .jy-note{max-width:calc(100% - 300px)!important;right:auto!important;left:max(5vw,18px)!important;text-align:left!important}
 .pin-skip{right:max(96px,7vw)!important}
 .jy-cap{text-shadow:0 0 18px #000,0 0 40px #000c,0 2px 4px #000}
+/* readable gold title: gradient per character, glow via filter (text-shadow on clipped text turned it dark) */
+.jy-cap b,.jy-cap b .sl-ch{text-shadow:none!important;background:linear-gradient(175deg,#fff6dc 0%,#f0cf8a 35%,#fff3c8 55%,#e0b366 80%,#f6dca2 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.jy-cap b{filter:drop-shadow(0 2px 3px #000) drop-shadow(0 0 16px rgba(0,0,0,.85)) drop-shadow(0 0 22px rgba(217,179,108,.25))}
+.jy-cap p{color:#f4e8d0!important}
 button.mmb::after{margin-left:7px!important;flex:none}
 </style>
 <script>addEventListener('load',()=>{try{const l=document.documentElement.dataset.l;if(l&&window.kgzSetL)kgzSetL(l)}catch(e){}})</script>
