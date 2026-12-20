@@ -42,6 +42,7 @@
 
 
 
+
 <!--hreflang-->
 <link rel="alternate" hreflang="en" href="https://d4c0709rui524-design.github.io/kagurazaka-guide/">
 <link rel="alternate" hreflang="ja" href="https://d4c0709rui524-design.github.io/kagurazaka-guide/ja.html">
@@ -4376,14 +4377,14 @@ function frame(t){const s=t/1000;x.setTransform(DPR,0,0,DPR,0,0);x.globalAlpha=1
   note.textContent=P>.58?(JA()?'神楽坂付近の地形は概略の模式図です（高さは3倍に誇張）。建物：国土交通省 Project PLATEAU 3D都市モデル。海岸線：Natural Earth':kgzX('Terrain near Kagurazaka is an approximate schematic (heights ×3). Buildings: MLIT Project PLATEAU 3D city model. Coastlines: Natural Earth')):(JA()?'海岸線：Natural Earth（パブリックドメイン）／都市を結ぶ線はイメージです':kgzX('Coastlines: Natural Earth (public domain). City arcs are symbolic.'));
   caption(P)}
 let vis=false,raf=0;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)loop()}).observe(sec);
-const target=()=>{const b=sec.getBoundingClientRect();return cl(-b.top/Math.max(1,sec.offsetHeight-innerHeight))};
+const target=()=>{const b=sec.getBoundingClientRect();const r=cl(-b.top/Math.max(1,sec.offsetHeight-innerHeight));/* hold the globe longer: first 16% of the scroll = globe stage */return r<.16?r/.16*.08:.08+(r-.16)/.84*.92};
 function loop(){if(raf)return;raf=requestAnimationFrame(t=>{raf=0;if(!vis)return;const tg=target();PT=tg;P+=(tg-P)*(RM?1:.09);if(Math.abs(tg-P)<.0002)P=tg;frame(t);loop()})}
 addEventListener('scroll',()=>{if(vis)loop()},{passive:true});frame(0);
 window.__jy=p=>{P=p;frame(performance.now())};
 })();
 </script>
 <style id="pin-lite">
-html[data-tod] body #journey.jy{height:420vh!important}
+html[data-tod] body #journey.jy{height:480vh!important}
 html[data-tod] body #lumen.lumen{height:340vh!important}
 html[data-tod] body #lanterns.lx{height:170vh!important}
 html[data-tod] body #ring.ring{height:150vh!important}
