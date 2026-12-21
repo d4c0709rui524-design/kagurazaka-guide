@@ -48,6 +48,8 @@
 
 
 
+
+
 <!--hreflang-->
 <link rel="alternate" hreflang="en" href="https://kagurazaka-guide.com/">
 <link rel="alternate" hreflang="ja" href="https://kagurazaka-guide.com/ja.html">
@@ -611,6 +613,7 @@ html[data-tod=night] .hwa{display:block;position:relative;margin-top:22px;max-wi
 @media(max-width:700px){html[data-tod=night] .hwa{padding-left:40px;margin-top:14px}.hw-lan{width:40px}.hw-sp{width:40px;height:40px}.hw-cord{left:19px}.hw{width:calc(var(--w)*.48)!important;margin-right:-6px}}
 @media (prefers-reduced-motion:reduce){.hw,.hw::after,.hw-sp,.hw.steam i{animation:none}}
 </style>
+<style id="no-intro-k">.intro{display:none!important}</style>
 </head>
 <body>
 <a class="skip-link" href="#purpose"><span lang="en" data-en="Skip to content">跳到正文</span><span lang="ja">本文へスキップ</span></a>
@@ -634,7 +637,7 @@ html[data-tod=night] .hwa{display:block;position:relative;margin-top:22px;max-wi
 </style>
 <script>
 (()=>{const el=document.getElementById('kfilm');if(!el)return;let seen=false;try{seen=sessionStorage.getItem('kgz-film')==='1'}catch(e){}
- if(seen||document.documentElement.dataset.tod==='day'||matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]nofilm\b/.test(location.search)){el.remove();return}
+ if(true||seen||document.documentElement.dataset.tod==='day'||matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]nofilm\b/.test(location.search)){el.remove();return}
  try{sessionStorage.setItem('kgz-film','1');sessionStorage.setItem('kgz-intro','1')}catch(e){}
  let l='en';try{l=localStorage.getItem('kgz-l')||(navigator.language||'').slice(0,2)}catch(e){}
  const v=el.querySelector('video');v.src=l==='ja'?'film-kagura-night-ja.mp4':'film-kagura-night-en.mp4';v.poster='film-poster.jpg';
@@ -648,7 +651,7 @@ html[data-tod=night] .hwa{display:block;position:relative;margin-top:22px;max-wi
 })();
 </script>
 <div class="intro" id="intro" role="dialog" aria-label="Intro">
-  <span class="in-k">K</span>
+  <span class="in-k" aria-hidden="true"></span>
   <span class="in-sq"></span>
   <button class="in-skip" type="button">Skip</button>
 </div>
@@ -675,7 +678,7 @@ html.intro-out .hero .hbg{animation:hxSlope .8s .2s cubic-bezier(.7,0,.2,1) both
 </style>
 <script>
 (()=>{const el=document.getElementById('intro');if(!el)return;let seen=false;try{seen=sessionStorage.getItem('kgz-intro')==='1';sessionStorage.setItem('kgz-intro','1')}catch(e){}
- if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]nointro\b/.test(location.search)||!el.animate){el.remove();return}
+ el.remove();return;/* intro off: open straight to the page */if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches||/[?&]nointro\b/.test(location.search)||!el.animate){el.remove();return}
  const H=document.documentElement;H.classList.add('gate-open','intro-run');
  let done=false;
  const end=()=>{if(done)return;done=true;H.classList.remove('intro-run');H.classList.add('intro-out');
@@ -4712,6 +4715,5 @@ function run(){const H=document.documentElement,ja=H.dataset.l==='ja',n=H.datase
    if(k==='faq'){const s=document.createElement('small');s.className='lt2-sub';s.textContent='旅人のよくある質問';h.appendChild(s)}}
   const src='geo-hl-'+k+'-'+v+'.png';if(im.getAttribute('src')!==src)im.src=src;h.classList.toggle('lt2-on',ja)}}
 run();setInterval(run,600);document.addEventListener('kgz:intro-end',run)})();</script>
-<script src="au-space.js" defer></script>
 </body>
 </html>
