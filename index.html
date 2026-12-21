@@ -46,6 +46,7 @@
 
 
 
+
 <!--hreflang-->
 <link rel="alternate" hreflang="en" href="https://kagurazaka-guide.com/">
 <link rel="alternate" hreflang="ja" href="https://kagurazaka-guide.com/ja.html">
@@ -1872,7 +1873,7 @@ sres.addEventListener('click',e=>{if(e.target.closest('a')){sres.hidden=true;q.v
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))sres.hidden=true});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=sres.querySelector('a');if(a){a.click();location.hash=a.getAttribute('href')}}if(e.key==='Escape')sres.hidden=true});
 function setQph(){const L=document.documentElement.dataset.l;q.placeholder=(window.kgzPH&&kgzPH[L])||(L==='ja'?'検索：神社、横丁、ベジ、写真…':'Search: shrine, alley, vegetarian, photos…')}
-function setL(l){if(!['en','ja','ko','zh','zht','fr','es'].includes(l))return;document.documentElement.dataset.l=l;document.documentElement.lang=({zh:'zh-Hans',zht:'zh-Hant'})[l]||l;window.kgzApply&&kgzApply(l);document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('kgz-l',l)}catch(e){};setQph();try{const P=window.KGZ_PAGES||{};if(P[l]){document.title=P[l][1];if(/github\.io$/.test(location.hostname))history.replaceState(null,'',P[l][0]+location.hash)}}catch(e){}}
+function setL(l){if(!['en','ja','ko','zh','zht','fr','es'].includes(l))return;document.documentElement.dataset.l=l;document.documentElement.lang=({zh:'zh-Hans',zht:'zh-Hant'})[l]||l;window.kgzApply&&kgzApply(l);document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));try{localStorage.setItem('kgz-l',l)}catch(e){};setQph();try{const P=window.KGZ_PAGES||{};if(P[l]){document.title=P[l][1];if(/github\.io$|kagurazaka-guide\.com$/.test(location.hostname))history.replaceState(null,'',P[l][0]+location.hash)}}catch(e){}}
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button[data-set]');if(b){setL(b.dataset.set);window.kgzLangMenu&&kgzLangMenu(false)}});window.kgzSetL=setL;
 let saved=null;try{saved=localStorage.getItem('kgz-l')}catch(e){}
 if(['en','ja','ko','zh','zht','fr','es'].includes(saved))setL(saved);setQph();
@@ -4710,6 +4711,5 @@ function run(){const H=document.documentElement,ja=H.dataset.l==='ja',n=H.datase
    if(k==='faq'){const s=document.createElement('small');s.className='lt2-sub';s.textContent='旅人のよくある質問';h.appendChild(s)}}
   const src='geo-hl-'+k+'-'+v+'.png';if(im.getAttribute('src')!==src)im.src=src;h.classList.toggle('lt2-on',ja)}}
 run();setInterval(run,600);document.addEventListener('kgz:intro-end',run)})();</script>
-<script src="au-space.js" defer></script>
 </body>
 </html>
