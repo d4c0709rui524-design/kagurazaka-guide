@@ -49,6 +49,7 @@
 
 
 
+
 <!--hreflang-->
 <link rel="alternate" hreflang="en" href="https://kagurazaka-guide.com/">
 <link rel="alternate" hreflang="ja" href="https://kagurazaka-guide.com/ja.html">
@@ -586,8 +587,8 @@ html[data-tod=night] .hero .hx-en.ps3{filter:grayscale(1) brightness(1.35)!impor
 html[data-tod=night] .hero .hx-en.ps4{filter:drop-shadow(0 0 14px rgba(232,200,140,.35))!important}
 </style>
 <style id="wm-ai-css">
-html:not([data-tod=night]) .hero .hx-en,html:not([data-tod=night]) .hero .hx-en[class*=ps]{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;background:url(geo-wm-day.png) left center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:drop-shadow(0 1px 0 #fffaf2) drop-shadow(0 3px 14px #F8F4EAcc)!important;transition:filter .5s}
-html:not([data-tod=night]) .hero .hx-en.ps1{background-image:url(geo-wm-day-red.png)!important;filter:drop-shadow(0 1px 0 #fffaf2) drop-shadow(0 4px 18px #c8453a44)!important}
+html:not([data-tod=night]) .hero .hx-en,html:not([data-tod=night]) .hero .hx-en[class*=ps]{color:transparent!important;-webkit-text-fill-color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;background:url(geo-wm-day.svg) left center/contain no-repeat!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;filter:drop-shadow(0 1px 0 #fffaf2) drop-shadow(0 3px 14px #F8F4EAcc)!important;transition:filter .5s}
+html:not([data-tod=night]) .hero .hx-en.ps1{background-image:url(geo-wm-day-red.svg)!important;filter:drop-shadow(0 1px 0 #fffaf2) drop-shadow(0 4px 18px #c8453a44)!important}
 html:not([data-tod=night]) .hero .hx-en.ps2{filter:sepia(1) saturate(2.4) hue-rotate(-10deg) brightness(1.08) drop-shadow(0 3px 14px #b08a3e55)!important}
 html:not([data-tod=night]) .hero .hx-en.ps3{filter:grayscale(1) brightness(2.1) contrast(.9) drop-shadow(0 2px 10px #0002)!important}
 html:not([data-tod=night]) .hero .hx-en.ps4{filter:drop-shadow(0 0 10px #ffb45a) drop-shadow(0 0 26px #e08a2c99)!important}
@@ -4714,6 +4715,5 @@ function run(){const H=document.documentElement,ja=H.dataset.l==='ja',n=H.datase
    if(k==='faq'){const s=document.createElement('small');s.className='lt2-sub';s.textContent='旅人のよくある質問';h.appendChild(s)}}
   const src='geo-hl-'+k+'-'+v+'.png';if(im.getAttribute('src')!==src)im.src=src;h.classList.toggle('lt2-on',ja)}}
 run();setInterval(run,600);document.addEventListener('kgz:intro-end',run)})();</script>
-<script src="au-space.js" defer></script>
 </body>
 </html>
